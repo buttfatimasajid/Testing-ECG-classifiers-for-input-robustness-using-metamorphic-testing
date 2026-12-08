@@ -43,6 +43,10 @@ The experiments use the preprocessed single-beat version of the PTB Diagnostic E
 representation*: lead II, resampled to 125 Hz, one beat per row (187 samples, scaled to [0, 1] and
 zero-padded at the end), followed by the label (0 = normal, 1 = MI).
 
+1. Download the "ECG Heartbeat Categorization Dataset" from Kaggle:
+   <https://www.kaggle.com/shayanfazeli/heartbeat>
+2. Copy `ptbdb_normal.csv` and `ptbdb_abnormal.csv` into `data/`.
+
 The two files together contain 14,552 beats (4,046 normal, 10,506 MI); the script prints these counts at
 the start. A different folder can be used with the environment variable `MT_ECG_DATA_DIR`.
 
