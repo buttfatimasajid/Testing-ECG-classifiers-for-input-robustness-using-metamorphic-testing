@@ -43,10 +43,6 @@ The experiments use the preprocessed single-beat version of the PTB Diagnostic E
 representation*: lead II, resampled to 125 Hz, one beat per row (187 samples, scaled to [0, 1] and
 zero-padded at the end), followed by the label (0 = normal, 1 = MI).
 
-1. Download the "ECG Heartbeat Categorization Dataset" from Kaggle:
-   <https://www.kaggle.com/shayanfazeli/heartbeat>
-2. Copy `ptbdb_normal.csv` and `ptbdb_abnormal.csv` into `data/`.
-
 The two files together contain 14,552 beats (4,046 normal, 10,506 MI); the script prints these counts at
 the start. A different folder can be used with the environment variable `MT_ECG_DATA_DIR`.
 
@@ -90,35 +86,6 @@ The data split is fixed (`SPLIT_SEED = 42`) and training uses seed 42. Retrainin
 different numbers. To reproduce the reported numbers exactly, place the trained weights used in the paper
 in `results_mt_ecg/models/` (`model01_raw_seed42.pt`, `model02_wavelet_seed42.pt`); the script then loads
 them and skips training.
-
-### Derived tables
-
-After the full run:
-
-```
-python scripts/make_verdict_tables.py results_mt_ecg/tables/mr_summary.csv results_mt_ecg/tables
-python scripts/make_table_s1.py       results_mt_ecg/tables/mr_summary.csv results_mt_ecg/tables/table_s1.tex
-python scripts/check_claims.py        results_mt_ecg/tables
-```
-
-`check_claims.py` compares the outputs with the numbers stated in the text of the paper and prints PASS or
-FAIL for each. Running it on `expected_results/` shows the reference outcome (all PASS).
-
-## Where the results of the paper come from
-
-| Paper | Source |
-|---|---|
-| Table 1 (metamorphic relations) | definitions in section 4 of the script/notebook |
-| Table 2 (performance on the unperturbed test set) | `tables/test_performance.csv` |
-| Table 3 (comparison of the two models) | `tables/head_to_head.csv` |
-| Table 4 (verdicts per relation) | `scripts/make_verdict_tables.py` → `table4_verdicts.csv` |
-| Fig. 4 (LCR per perturbation level) | `figures/lcr_curves.png` |
-| Supplementary Table S1 (violation rates, Clopper–Pearson CIs, binomial P values) | `scripts/make_table_s1.py` |
-| Supplementary Tables S2 and S3 (LCR per level) | column `LCR` of `tables/mr_summary.csv` |
-| Supplementary Table S4 (results per category) | `scripts/make_verdict_tables.py` → `tableS4_categories.csv` |
-| Failure analysis (confidence, beats failing several relations) | `tables/flip_rate_vs_confidence.csv`, `tables/per_ecg_failures_*.csv` and the printed output of section 9 |
-
-Figs. 1 and 2 are drawings of the framework and the model architectures.
 
 ## Settings used in the paper
 
