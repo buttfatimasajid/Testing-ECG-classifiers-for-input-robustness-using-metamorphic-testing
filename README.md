@@ -17,8 +17,7 @@ replication_kit/
 ├── README.md                    this file
 ├── requirements.txt             Python packages (tested versions)
 ├── mt_ecg_framework.py          complete pipeline as a script
-├── data/                        put the two data files here (see "Data")
-
+├── data/                       
 └── expected_results/            mr_summary.csv and head_to_head.csv of the run reported in the paper
 ```
 
